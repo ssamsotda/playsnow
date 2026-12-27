@@ -446,11 +446,12 @@ async function save(url,name){let b=url;if(typeof url==='string'){const s=atob(u
   if(dl){try{await dl.save({filename:name,data:b})}catch(e){}return}
   const ua=navigator.userAgent;if(/iPad|iPhone/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){try{const f=new File([b],name,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}}   // 아이패드·아이폰: '비디오 저장'으로 사진 앱에
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+const SAVE=['교실 눈싸움','눈사람 만들기','눈오리 만들기'];   // 저장할 때 놀이 이름
 const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())};
-el('vP').onclick=()=>open(cur-1);el('vN').onclick=()=>open(cur+1);el('vX').onclick=()=>show('view',0);el('vS').onclick=()=>save(photos[cur].url,`교실 눈싸움_${stamp()}_${cur+1}.jpg`);
-el('movie').onclick=()=>REC.blob&&save(REC.blob,`교실 눈싸움 영상_${stamp()}.${REC.ext}`);
+el('vP').onclick=()=>open(cur-1);el('vN').onclick=()=>open(cur+1);el('vX').onclick=()=>show('view',0);el('vS').onclick=()=>save(photos[cur].url,`${SAVE[opt.game]}_${stamp()}_${cur+1}.jpg`);
+el('movie').onclick=()=>REC.blob&&save(REC.blob,`${SAVE[opt.game]} 영상_${stamp()}.${REC.ext}`);
 el('album').onclick=async()=>{const im=await Promise.all(photos.map(p=>new Promise(r=>{const m=new Image();m.onload=()=>r(m);m.src=p.url})));if(!im.length)return;const n=im.length,cols=n<2?1:n<5?2:n<10?3:4,rows=Math.ceil(n/cols),w=Math.min(900,2800/cols),h=w*im[0].height/im[0].width,g=w*.045,k=document.createElement('canvas'),top=w*cols*.1;k.width=cols*w+(cols+1)*g;k.height=rows*h+(rows+1)*g+top;const x=k.getContext('2d');x.fillStyle='#a9dcf3';x.fillRect(0,0,k.width,k.height);x.fillStyle='#17375e';x.textAlign='center';x.textBaseline='middle';x.font=`400 ${top*.6}px GT,sans-serif`;x.fillText('교실에 눈이 와요!',k.width/2,top*.62);
-  im.forEach((m,i)=>{const r=i/cols|0,last=r===rows-1?n-r*cols:cols,off=(cols-last)*(w+g)/2;const s=Math.min(w/m.width,h/m.height);x.drawImage(m,g+off+(i%cols)*(w+g)+(w-m.width*s)/2,top+g+r*(h+g),m.width*s,m.height*s)});save(k.toDataURL('image/jpeg',.88),`교실 눈싸움 사진첩_${stamp()}.jpg`)};
+  im.forEach((m,i)=>{const r=i/cols|0,last=r===rows-1?n-r*cols:cols,off=(cols-last)*(w+g)/2;const s=Math.min(w/m.width,h/m.height);x.drawImage(m,g+off+(i%cols)*(w+g)+(w-m.width*s)/2,top+g+r*(h+g),m.width*s,m.height*s)});save(k.toDataURL('image/jpeg',.88),`${SAVE[opt.game]} 사진첩_${stamp()}.jpg`)};
 
 /* 카드 그림 */
 function cards(){[...document.querySelectorAll('.card canvas')].forEach((k,i)=>{const w=k.clientWidth,h=k.clientHeight;if(!w)return;k.width=w*2;k.height=h*2;const o=c;c=k.getContext('2d');c.scale(2,2);paper(w,h);const s=Math.min(h,w*.62);
